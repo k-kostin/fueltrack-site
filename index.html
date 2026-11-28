@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AzxAri2uvjWfkdlFP/mPRN36qsS2lMT33Y4T9K25T78=' 'sha256-JLgnXpPPl9Z0JXVqUMaboKO2voY7XvyX51K1AcFSBd4=' 'sha256-MYGW7HcKZjiXBXK/59gnpxNx9QItxhMB/T9G4uOO0GQ=' 'sha256-PqU6R7+q+jDcEt2s7kKw9NB6vhWTyEIAh7Mjr7+WdKw=' 'sha256-Wuyt3IdNFkFiTeegiqKVXl5khi3jurBCueVyrjBsJ+Y=' 'sha256-X/CPtxbYvdpv6t2XXtAgftbHZUflCrfFvpCQiuAvwWI=' 'sha256-YYxtn58LlUTPzaOSNyoUOTMOeHwdpftTBQp2wvz0V9c=' 'sha256-cFxZiY0ejVZ2NQmvTonl3p3nqpyCEHVA2rKTc4u+Oos=' 'strict-dynamic' 'report-sample'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-src https://k-kostin.github.io/fueltrack-site/web-analytics.html; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AzxAri2uvjWfkdlFP/mPRN36qsS2lMT33Y4T9K25T78=' 'sha256-JLgnXpPPl9Z0JXVqUMaboKO2voY7XvyX51K1AcFSBd4=' 'sha256-MYGW7HcKZjiXBXK/59gnpxNx9QItxhMB/T9G4uOO0GQ=' 'sha256-PqU6R7+q+jDcEt2s7kKw9NB6vhWTyEIAh7Mjr7+WdKw=' 'sha256-Wuyt3IdNFkFiTeegiqKVXl5khi3jurBCueVyrjBsJ+Y=' 'sha256-X/CPtxbYvdpv6t2XXtAgftbHZUflCrfFvpCQiuAvwWI=' 'sha256-YYxtn58LlUTPzaOSNyoUOTMOeHwdpftTBQp2wvz0V9c=' 'sha256-amP6l5tBE7PVNd9XudCJLWNZRlfzcVYVkjNLzAQpsGc=' 'strict-dynamic' 'report-sample'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-src https://k-kostin.github.io/fueltrack-site/web-analytics.html; form-action 'none'">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="data:,">
@@ -50,6 +50,10 @@
     .panel { padding: 20px; }
     .panel-head { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; }
     .panel-head p { color: var(--muted); margin: 0; font-size: 13px; }
+    .panel-head.network-overview-head { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; }
+    .panel-head.network-overview-head > .regional-fuel-controls { inline-size:100%; align-items:center; margin:0; }
+    .network-overview-head .network-sort-field { display:grid; grid-template-columns:max-content minmax(0,12.5rem); align-items:center; gap:12px; margin-inline-start:auto; }
+    .network-overview-head .network-sort-field .select-shell { inline-size:100%; width:auto; }
     .fuel-switch { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); flex: 0 0 auto; }
     .fuel-switch button { min-height: 44px; padding: 7px 11px; font-size: 12px; }
     .fuel-switch button[aria-pressed="true"] { background: var(--surface); border-color: var(--border); color: var(--fg); box-shadow: 0 1px 2px oklch(22% 0.02 240 / .08); }
@@ -328,7 +332,6 @@
     .analytics-table-wrap { max-width:100%; overflow-x:auto; }
     @media(max-width:600px) { .analytics-chart { overflow-x:auto; } .analytics-chart svg { min-width:480px; } }
     .regional-fuel-controls {display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin:0;}
-    #overview .regional-fuel-controls {margin-bottom:8px;}
     .station-result-tools {display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin:12px 0 16px;}
     .station-result-tools .status {margin-right:auto;}
     .station-filter, .select-shell-station {width:100%;}
@@ -343,6 +346,9 @@
     .region-preview-controls .premium-switch {align-self:end;}
     #overview-availability {margin:16px 0;}
     .link-button {display:inline-flex; align-items:center; min-height:44px; padding:8px 4px; border:0; background:transparent; color:var(--muted); cursor:pointer; font:inherit; text-decoration:underline;}
+    @media(max-width:760px) {
+      .network-overview-head .network-sort-field { flex:1 1 100%; grid-template-columns:max-content minmax(0,1fr); margin-inline-start:0; }
+    }
     @media(max-width:600px) {
       .app {padding:16px;}
       .detail-box {padding:16px;}
@@ -405,7 +411,7 @@
       <p class="lede">Сравнивайте средние цены по сетям АЗС и регионам. Данные обновляются периодически и могут отличаться от цен на конкретной заправке.</p>
       <div class="overview-top">
         <article class="panel" data-od-id="network-summary-panel">
-          <div class="panel-head"><div><h2>Средние цены по сетям</h2><p id="network-caption">Загружаем данные</p></div><div class="fuel-switch" role="group" aria-label="Выбор топлива" data-od-id="fuel-selector">
+          <div class="panel-head network-overview-head"><div><h2>Средние цены по сетям</h2><p id="network-caption">Загружаем данные</p></div><div class="fuel-switch" role="group" aria-label="Выбор топлива" data-od-id="fuel-selector">
             <button type="button" data-fuel="ai_92" data-od-id="fuel-ai92" aria-pressed="true">АИ-92</button>
             <button type="button" data-fuel="ai_95" data-od-id="fuel-ai95" aria-pressed="false">АИ-95</button>
             <button type="button" data-fuel="diesel" data-od-id="fuel-dt" aria-pressed="false">ДТ</button>
@@ -472,7 +478,7 @@
     </section>
     <footer data-od-id="app-footer"><span>FuelTrack · сравнение цен на топливо</span><span>* Фактическая цена на АЗС может отличаться.</span></footer>
   </main>
-  <script src="assets/fueltrack-data.705c59898d1e.js" integrity="sha256-cFxZiY0ejVZ2NQmvTonl3p3nqpyCEHVA2rKTc4u+Oos=" crossorigin="anonymous"></script>
+  <script src="assets/fueltrack-data.6a63fa979b41.js" integrity="sha256-amP6l5tBE7PVNd9XudCJLWNZRlfzcVYVkjNLzAQpsGc=" crossorigin="anonymous"></script>
   <script src="assets/fueltrack-price-history.5ff08fb716d8.js" integrity="sha256-X/CPtxbYvdpv6t2XXtAgftbHZUflCrfFvpCQiuAvwWI=" crossorigin="anonymous"></script>
   <script src="assets/fueltrack-availability.5aecaddc874d.js" integrity="sha256-Wuyt3IdNFkFiTeegiqKVXl5khi3jurBCueVyrjBsJ+Y=" crossorigin="anonymous"></script>
   <script src="assets/fueltrack-analytics.618c6d9f9f0b.js" integrity="sha256-YYxtn58LlUTPzaOSNyoUOTMOeHwdpftTBQp2wvz0V9c=" crossorigin="anonymous"></script>
