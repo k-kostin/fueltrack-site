@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JLgnXpPPl9Z0JXVqUMaboKO2voY7XvyX51K1AcFSBd4=' 'sha256-MYGW7HcKZjiXBXK/59gnpxNx9QItxhMB/T9G4uOO0GQ=' 'sha256-PqU6R7+q+jDcEt2s7kKw9NB6vhWTyEIAh7Mjr7+WdKw=' 'sha256-Wuyt3IdNFkFiTeegiqKVXl5khi3jurBCueVyrjBsJ+Y=' 'sha256-X/CPtxbYvdpv6t2XXtAgftbHZUflCrfFvpCQiuAvwWI=' 'sha256-YYxtn58LlUTPzaOSNyoUOTMOeHwdpftTBQp2wvz0V9c=' 'sha256-eNazZ7xPDMRD8pt4eTOlZiv9IR/Tki8wCb9B+dIGPIg=' 'strict-dynamic' 'report-sample'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="data:,">
@@ -470,12 +471,12 @@
     </section>
     <footer data-od-id="app-footer"><span>FuelTrack · сравнение цен на топливо</span><span>* Фактическая цена на АЗС может отличаться.</span></footer>
   </main>
-  <script src="assets/fueltrack-data.6e81540a8198.js"></script>
-  <script src="assets/fueltrack-price-history.5ff08fb716d8.js"></script>
-  <script src="assets/fueltrack-availability.5aecaddc874d.js"></script>
-  <script src="assets/fueltrack-analytics.618c6d9f9f0b.js"></script>
-  <script src="assets/fueltrack-regional-availability.318196ec770a.js"></script>
-  <script src="assets/fueltrack-observations.24b8275e93cf.js"></script>
+  <script src="assets/fueltrack-data.78d6b367bc4f.js" integrity="sha256-eNazZ7xPDMRD8pt4eTOlZiv9IR/Tki8wCb9B+dIGPIg=" crossorigin="anonymous"></script>
+  <script src="assets/fueltrack-price-history.5ff08fb716d8.js" integrity="sha256-X/CPtxbYvdpv6t2XXtAgftbHZUflCrfFvpCQiuAvwWI=" crossorigin="anonymous"></script>
+  <script src="assets/fueltrack-availability.5aecaddc874d.js" integrity="sha256-Wuyt3IdNFkFiTeegiqKVXl5khi3jurBCueVyrjBsJ+Y=" crossorigin="anonymous"></script>
+  <script src="assets/fueltrack-analytics.618c6d9f9f0b.js" integrity="sha256-YYxtn58LlUTPzaOSNyoUOTMOeHwdpftTBQp2wvz0V9c=" crossorigin="anonymous"></script>
+  <script src="assets/fueltrack-regional-availability.318196ec770a.js" integrity="sha256-MYGW7HcKZjiXBXK/59gnpxNx9QItxhMB/T9G4uOO0GQ=" crossorigin="anonymous"></script>
+  <script src="assets/fueltrack-observations.24b8275e93cf.js" integrity="sha256-JLgnXpPPl9Z0JXVqUMaboKO2voY7XvyX51K1AcFSBd4=" crossorigin="anonymous"></script>
   <script>
     const data = window.FUELTRACK_DATA;
     if (data.meta.previewNotice) {
@@ -852,7 +853,7 @@
           : `Изменение за показанный период: ${change > 0 ? '+' : ''}${change.toLocaleString('ru-RU', {minimumFractionDigits:2, maximumFractionDigits:2})} ₽.`;
       const exportRows = [['Дата', 'Топливо', 'Цена, ₽/л', ...(countIndex == null ? [] : ['АЗС с ценой']), ...(flagIndex == null ? [] : ['Сопоставимая цена'])],
         ...points.map(point => [point[0], productIndex == null ? fuelLabel : (point[productIndex] || fuelLabel), point[1], ...(countIndex == null ? [] : [point[countIndex]]), ...(flagIndex == null ? [] : [point[flagIndex] === false ? 'Нет' : 'Да'])])];
-      const tickDate = value => width < 480 ? value.split('-').reverse().join('.') : formatDate(value);
+      const tickDate = value => width < 480 && typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value.split('-').reverse().join('.') : formatDate(value);
       const tickPositions = [left, width - right];
       const midTicks = width < 600 || points.length < 3 ? '' : [1,2].map(part => {
         const target = firstTime + (lastTime - firstTime) * part / 3;
@@ -1834,7 +1835,12 @@
         station.prices.ai_92, station.prices.ai_95, station.prices.diesel, station.observedAt,
         ...(stationStatus ? [availabilityLabels[stationListStatus(station).status], stationListStatus(station).observedAt] : [])]),
     ], 'fueltrack-station-prices.csv'));
-    document.getElementById('station-network-filter').insertAdjacentHTML('beforeend', data.networks.map(network => `<option value="${network.key}">${network.name}</option>`).join(''));
+    for (const network of data.networks) {
+      const option = document.createElement('option');
+      option.value = network.key;
+      option.textContent = network.name;
+      document.getElementById('station-network-filter').append(option);
+    }
     document.querySelector('#stations .lede').textContent = `В нашем списке — ${formatCount(data.meta.stationCount)} АЗС. Ищите по сети, городу, адресу или номеру АЗС.`;
     document.getElementById('stations-date').textContent = `Данные обновлены по ${formatDate(data.meta.networkDate)}`;
     renderDataCoverageCopy();
