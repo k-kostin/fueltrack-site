@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JLgnXpPPl9Z0JXVqUMaboKO2voY7XvyX51K1AcFSBd4=' 'sha256-KiKvBXVWJk8GtEWWk8X5wh8bEaIBrTtRE/t4RITMtF4=' 'sha256-MYGW7HcKZjiXBXK/59gnpxNx9QItxhMB/T9G4uOO0GQ=' 'sha256-PqU6R7+q+jDcEt2s7kKw9NB6vhWTyEIAh7Mjr7+WdKw=' 'sha256-Wuyt3IdNFkFiTeegiqKVXl5khi3jurBCueVyrjBsJ+Y=' 'sha256-X/CPtxbYvdpv6t2XXtAgftbHZUflCrfFvpCQiuAvwWI=' 'sha256-YYxtn58LlUTPzaOSNyoUOTMOeHwdpftTBQp2wvz0V9c=' 'sha256-qrPdxkp8zd9qbRbxkU5NkwgxR/9xYF3vNBx30oM1zzM=' 'strict-dynamic' 'report-sample'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-src https://fueltrack-counter.pages.dev/web-analytics.html; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AXRUfY7UwCCaPRxTpTHJn43wyHjMi6Iyx3f6VXLm5tU=' 'sha256-MWL/IR3Bkfc0N05V0FXjjxny1DFtMYUQZpNwkx2SK04=' 'sha256-MYGW7HcKZjiXBXK/59gnpxNx9QItxhMB/T9G4uOO0GQ=' 'sha256-Wuyt3IdNFkFiTeegiqKVXl5khi3jurBCueVyrjBsJ+Y=' 'sha256-X/CPtxbYvdpv6t2XXtAgftbHZUflCrfFvpCQiuAvwWI=' 'sha256-YYxtn58LlUTPzaOSNyoUOTMOeHwdpftTBQp2wvz0V9c=' 'sha256-eft8vhwSUWHVZDXTNqpGSoPkZ5zlnuTlR//IaBwhgxw=' 'sha256-qrPdxkp8zd9qbRbxkU5NkwgxR/9xYF3vNBx30oM1zzM=' 'strict-dynamic' 'report-sample'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-src https://fueltrack-counter.pages.dev/web-analytics.html; form-action 'none'">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="data:,">
@@ -45,6 +45,7 @@
     h2 { font: 700 21px/1.15 var(--font-display); letter-spacing: -.035em; margin-bottom: 6px; }
     h3 { font: 700 15px/1.2 var(--font-display); letter-spacing: -.015em; margin-bottom: 7px; }
     .lede { color: var(--muted); max-width: 690px; font-size: 16px; }
+    #overview > .control-field { justify-items:start; margin-block-end:20px; }
     .overview-top { display: block; }
     .panel, .metric, .info-block { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
     .panel { padding: 20px; }
@@ -110,6 +111,13 @@
     .view-tools { display: flex; align-items: end; gap: 14px; flex-wrap: wrap; }
     .control-field { display: grid; gap: 8px; min-width: 0; }
     .control-label { font: 600 .8125rem/1.4 var(--font-body); color: var(--muted); }
+    #networks .section-intro > .control-field { display:block; }
+    #networks .section-intro .regional-fuel-controls, #region-filters { align-items:start; gap:16px; }
+    :is(#networks .section-intro,#region-filters) .fuel-switch { flex-wrap:wrap; }
+    #region-filters { margin-block-end:16px; }
+    #region-filters .region-filter { min-block-size:52px; }
+    #region-filters .select-shell select { min-block-size:50px; }
+    #region-filters .premium-switch { min-block-size:52px; }
     .network-sort-field .select-shell {width:12.5rem;}
     .regional-fuel-controls:has(.network-sort-field) {align-items:end;}
     .regional-fuel-controls:has(.network-sort-field) .premium-switch {min-block-size:3.25rem;}
@@ -122,13 +130,30 @@
     .sort-select { width: 100%; }
     .region-master { max-height: none; }
     .region-rank { display: grid; }
-    .region-row { appearance: none; display: grid; min-height: 56px; grid-template-columns: 34px minmax(0, 1fr) max-content; align-items: center; gap: 8px 14px; padding: 14px 12px; background: transparent; border: 0; border-bottom: 1px solid var(--border); color: var(--fg); text-align: left; cursor: pointer; }
+    :is(.region-row,.region-list-head) { display: grid; grid-template-columns: minmax(0, 1fr) max-content 8rem; grid-template-areas: "name price action"; align-items: center; gap: 8px 20px; padding-inline: 12px; }
+    :is(.region-row,.region-list-head)[data-ranked] { grid-template-columns: 2rem minmax(0, 1fr) max-content 8rem; grid-template-areas: "rank name price action"; }
+    .region-list-head { padding-block: 9px; border-bottom: 1px solid var(--border); background: var(--bg); color: var(--muted); font-size: 12px; font-weight: 650; }
+    .region-list-head:not([data-ranked]) .rank { display: none; }
+    .region-row { appearance: none; min-height: 56px; padding-block: 14px; background: transparent; border: 0; border-bottom: 1px solid var(--border); color: var(--fg); text-align: left; cursor: pointer; }
     .region-row:hover { background: oklch(97% 0.008 240); }
     .region-row[aria-current="true"] { background: oklch(98% 0.012 145); box-shadow: inset 3px 0 var(--accent); }
     .rank { color: var(--muted); font: 12px var(--font-mono); }
+    :is(.region-row,.region-list-head) .rank { grid-area: rank; }
+    :is(.region-row,.region-list-head) .region-name { grid-area: name; overflow-wrap: anywhere; }
+    :is(.region-row,.region-list-head) .money { grid-area: price; text-align: right; white-space: nowrap; }
     .region-row .region-name { font-weight: 700; }
-    .region-row .track { grid-column: 2 / 4; }
-    .region-row .money { text-align: right; font-weight: 750; white-space: nowrap; }
+    .region-row .money { font-weight: 750; }
+    .region-row-action { grid-area: action; justify-self: end; font-weight: 600; white-space: nowrap; }
+    .region-row:is(:hover,:focus-visible) .region-row-action { text-decoration: underline; text-underline-offset: .18em; }
+    @media (max-width:600px) {
+      :is(.region-row,.region-list-head) { grid-template-columns: minmax(0, 1fr) max-content; gap: 6px 12px; }
+      :is(.region-row,.region-list-head)[data-ranked] { grid-template-columns: 1.5rem minmax(0, 1fr) max-content; }
+      .region-row { grid-template-areas: "name price" "action action"; }
+      .region-row[data-ranked] { grid-template-areas: "rank name price" "action action action"; }
+      .region-list-head { grid-template-areas: "name price"; }
+      .region-list-head[data-ranked] { grid-template-areas: "rank name price"; }
+      .region-list-head .region-row-action { display: none; }
+    }
     .detail-box { margin: 0 0 18px; padding: 18px; border: 1px solid var(--border); background: var(--surface); border-radius: 10px; }
     .master-detail .detail-box { margin: 0; min-width: 0; }
     .detail-placeholder { min-height: 230px; display: grid; align-content: center; justify-items: start; }
@@ -226,8 +251,6 @@
       .masthead { align-items: start; }
       .update-status { max-width: 175px; }
       .overview-bottom { grid-template-columns: 1fr; }
-      .region-row { grid-template-columns: 24px minmax(0, 1fr) max-content; gap: 8px; }
-      .region-row .track { grid-column: 2 / 4; }
       .info-grid { grid-template-columns: 1fr; }
       .panel { padding: 16px; }
       .history-table { grid-template-columns: repeat(2, minmax(120px, 1fr)); }
@@ -281,6 +304,7 @@
     .view:not(.detail-open) .master-detail > .detail-box { display: none; }
     .view.detail-open > .section-intro, .view.detail-open .master-panel,
     .view.detail-open > .non-goals, .view.detail-open > .quality-note,
+    #regions.detail-open > #region-filters,
     #stations.detail-open > :not(#station-detail) { display: none !important; }
     .detail-back { margin-bottom: 14px; }
     .detail-box h2 { font-size: clamp(24px, 3vw, 32px); }
@@ -300,7 +324,6 @@
     .comparison-table th { white-space: normal; }
     .comparison-table .money { font-weight: 700; white-space: nowrap; }
     .region-master { max-height: none; }
-    .region-row .track { display: none; }
     .coverage-details summary { display: flex; align-items: center; gap: .5rem; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
     .coverage-details summary::before { content: '+'; font-weight: 700; text-decoration: none; }
     .coverage-details[open] summary::before { content: '−'; }
@@ -344,7 +367,8 @@
     .region-preview-controls .control-field {flex:1;min-width:160px;max-width:360px;}
     .region-preview-controls .region-filter {width:100%;}
     .region-preview-controls .premium-switch {align-self:end;}
-    #overview-availability {margin:16px 0;}
+    .overview-availability {margin-block:16px;}
+    .overview-availability p {margin:4px 0 0;color:var(--muted);font-size:13px;}
     .link-button {display:inline-flex; align-items:center; min-height:44px; padding:8px 4px; border:0; background:transparent; color:var(--muted); cursor:pointer; font:inherit; text-decoration:underline;}
     @media(max-width:760px) {
       .network-overview-head .network-sort-field { flex:1 1 100%; grid-template-columns:max-content minmax(0,1fr); margin-inline-start:0; }
@@ -356,7 +380,7 @@
       .panel-head {flex-wrap:wrap;}
       .fuel-switch {margin-top:0; width:auto;}
       .view-tools {gap:12px;}
-      .section-intro .view-tools {display:grid; grid-template-columns:1fr; width:100%;}
+      .section-intro .view-tools, #region-filters {display:grid; grid-template-columns:1fr; width:100%;}
       .region-filter,.select-shell-sort {width:100%;}
       .nav {flex-wrap:nowrap; overflow-x:auto;}
       .nav button {padding:8px 10px;}
@@ -371,7 +395,9 @@
     .premium-switch input:checked {background:#173f2b; border-color:#173f2b;}
     .premium-switch input:checked::before {left:19px; background:white;}
     .premium-switch:focus-within {outline:2px solid currentColor; outline-offset:4px; border-radius:4px;}
-    .observation-tools {margin:6px 0 0;border-bottom:1px solid var(--border);}
+    .observation-bar {display:flex;align-items:flex-start;flex-wrap:wrap;gap:0 16px;margin:6px 0 0;border-bottom:1px solid var(--border);}
+    .observation-bar[hidden], .observation-latest[hidden] {display:none;}
+    .observation-tools {max-width:100%;}
     .observation-tools summary {width:fit-content;max-width:100%;padding:12px 2px;min-height:44px;color:var(--muted);cursor:pointer;}
     .observation-fields {display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:0 0 12px;}
     .observation-fields > div {max-width:100%;}
@@ -381,10 +407,18 @@
     #network-detail .detail-summary {display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;}
     .source-credit {margin:0;color:var(--muted);}
     .network-tile .cohort {display:block;margin:4px 0;color:var(--muted);}
-    .observation-tools[hidden] {display:none;}
     .observation-tools label {display:grid;gap:6px;max-width:100%;font-size:13px;font-weight:600;}
     .observation-tools select {min-height:44px;width:320px;max-width:100%;padding:8px 40px 8px 12px;font:inherit;}
     .observation-note {max-width:75ch;font-size:13px;color:var(--muted);margin:0;}
+    .observation-feedback { margin:8px 0; padding:10px 12px; border-inline-start:3px solid var(--accent); background:var(--surface); }
+    #observation-error { border-inline-start-color:var(--danger); }
+    #observation-error p { margin:0; }
+    #observation-retry { margin-block-start:4px; padding-inline:6px; }
+    .observation-feedback:empty { margin:0; padding:0; border:0; }
+    .network-archive-note { margin:0 0 12px; color:var(--muted); font-size:13px; }
+    .network-table-identity { min-inline-size:0; overflow-wrap:anywhere; }
+    .network-table-grade { display:block; color:var(--muted); }
+    .observation-loading .view { visibility:hidden; }
   </style>
 </head>
 <body>
@@ -400,28 +434,45 @@
       <button type="button" data-view="stations" data-od-id="nav-stations">АЗС</button>
       <button type="button" data-view="data" data-od-id="nav-data">О данных</button>
     </nav>
-    <details class="observation-tools" id="observation-tools" hidden><summary id="observation-summary">Последние сведения · Выбрать дату</summary><div class="observation-fields"><div><label for="observation-date">Дата наблюдений</label><span class="select-shell"><select id="observation-date"><option value="">Последние сведения</option></select></span></div><p class="observation-note" id="observation-note">У цен и наличия — собственные даты наблюдений.</p></div></details>
+    <div class="observation-bar" id="observation-bar" hidden>
+      <details class="observation-tools" id="observation-tools"><summary id="observation-summary">Последние сведения · Выбрать дату</summary><div class="observation-fields"><div><label for="observation-date">Дата наблюдений</label><span class="select-shell"><select id="observation-date"><option value="">Последние сведения</option></select></span></div><p class="observation-note" id="observation-note">У цен и наличия — собственные даты наблюдений.</p></div></details>
+      <button class="button-link observation-latest" id="observation-latest" type="button" hidden>К последним сведениям</button>
+    </div>
     <p id="candidate-preview-note" class="source-credit" hidden></p>
-    <p id="observation-error" role="status" hidden></p>
+    <p id="observation-progress" class="observation-feedback" role="status"></p>
+    <div id="observation-error" class="observation-feedback" hidden>
+      <p id="observation-error-text" role="alert"></p>
+      <button id="observation-retry" class="button-link" type="button">Повторить</button>
+    </div>
     <p id="network-order-status" role="status" class="visually-hidden"></p>
 
     <section class="view active" id="overview" data-od-id="overview-view" aria-labelledby="overview-title">
       <div class="eyebrow">Сети АЗС и регионы России</div>
       <h1 id="overview-title" data-od-id="overview-heading">Цены на топливо в России</h1>
       <p class="lede">Сравнивайте средние цены по сетям АЗС и регионам. Данные обновляются периодически и могут отличаться от цен на конкретной заправке.</p>
+      <div class="control-field">
+        <span class="control-label" id="overview-fuel-label">Топливо для сетей и регионов</span>
+        <div class="fuel-switch" role="group" aria-labelledby="overview-fuel-label" data-od-id="fuel-selector">
+          <button type="button" data-fuel="ai_92" data-od-id="fuel-ai92" aria-pressed="true">АИ-92</button>
+          <button type="button" data-fuel="ai_95" data-od-id="fuel-ai95" aria-pressed="false">АИ-95</button>
+          <button type="button" data-fuel="diesel" data-od-id="fuel-dt" aria-pressed="false">ДТ</button>
+        </div>
+      </div>
       <div class="overview-top">
-        <article class="panel" data-od-id="network-summary-panel">
-          <div class="panel-head network-overview-head"><div><h2>Средние цены по сетям</h2><p id="network-caption">Загружаем данные</p></div><div class="fuel-switch" role="group" aria-label="Выбор топлива" data-od-id="fuel-selector">
-            <button type="button" data-fuel="ai_92" data-od-id="fuel-ai92" aria-pressed="true">АИ-92</button>
-            <button type="button" data-fuel="ai_95" data-od-id="fuel-ai95" aria-pressed="false">АИ-95</button>
-            <button type="button" data-fuel="diesel" data-od-id="fuel-dt" aria-pressed="false">ДТ</button>
-          </div></div>
+        <article class="panel" data-od-id="network-summary-panel" aria-labelledby="network-summary-title">
+          <div class="panel-head network-overview-head">
+            <div><h2 id="network-summary-title">Средние цены по сетям</h2><p id="network-caption">Загружаем данные</p></div>
+            <div class="regional-fuel-controls"><label class="premium-switch"><input type="checkbox" role="switch" data-network-premium><span>Премиум</span></label></div>
+          </div>
           <div class="network-grid" id="network-grid" data-od-id="network-summary-grid"></div>
         </article>
       </div>
-      <button class="availability-action" type="button" id="overview-availability">Наличие топлива — Газпромнефть →</button>
+      <div class="overview-availability">
+        <button class="availability-action" type="button" id="overview-availability" aria-describedby="overview-availability-note">Наличие топлива — Газпромнефть →</button>
+        <p id="overview-availability-note">Пока мы получаем сведения о наличии только для АЗС Газпромнефти.</p>
+      </div>
       <div class="overview-bottom">
-        <article class="panel" data-od-id="region-preview">
+        <article class="panel" data-od-id="region-preview" aria-labelledby="region-preview-title">
           <div class="panel-head"><div><h2 id="region-preview-title">Цены на АИ-92</h2><p id="region-preview-caption">Загружаем данные</p></div><button class="button-link" type="button" id="open-region-ranking" data-od-id="open-regions">Все регионы →</button></div>
           <div class="regional-fuel-controls region-preview-controls"><label class="control-field" for="overview-region-filter"><span class="control-label">Найти регион</span><input class="region-filter" id="overview-region-filter" type="search" placeholder="Например, Москва" autocomplete="off"></label><label class="premium-switch"><input type="checkbox" role="switch" data-region-premium><span>Премиум</span></label></div><div class="region-list" id="region-preview"></div>
         </article>
@@ -438,9 +489,17 @@
     </section>
 
     <section class="view" id="regions" data-od-id="regions-view" aria-labelledby="regions-title">
-      <div class="section-intro"><div><div class="eyebrow" id="regional-date">Обновляем данные</div><h1 id="regions-title" data-od-id="regions-heading">Цены по регионам</h1><div class="lede" id="regions-lede">Загружаем региональные цены.</div></div><div class="view-tools"><div class="control-field"><span class="control-label" id="region-fuel-label">Вид топлива</span><div class="regional-fuel-controls"><div class="fuel-switch" role="group" aria-labelledby="region-fuel-label"><button type="button" data-region-fuel="ai_92" aria-pressed="true">АИ-92</button><button type="button" data-region-fuel="ai_95" aria-pressed="false">АИ-95</button><button type="button" data-region-fuel="diesel" aria-pressed="false">ДТ</button></div><label class="premium-switch"><input type="checkbox" role="switch" data-region-premium><span>Премиум</span></label></div></div><label class="control-field" for="region-filter"><span class="control-label">Найти регион</span><input class="region-filter" id="region-filter" type="search" placeholder="Например, Татарстан" autocomplete="off"></label><label class="control-field" for="region-sort"><span class="control-label">Порядок</span><span class="select-shell select-shell-sort"><select class="sort-select" id="region-sort" aria-label="Порядок регионов"><option value="major">По умолчанию</option><option value="name">По алфавиту</option><option value="desc">Сначала дороже</option><option value="asc">Сначала дешевле</option></select></span></label></div></div>
+      <div class="section-intro"><div><div class="eyebrow" id="regional-date">Обновляем данные</div><h1 id="regions-title" data-od-id="regions-heading">Цены по регионам</h1><div class="lede" id="regions-lede">Загружаем региональные цены.</div></div></div>
+      <div class="view-tools" id="region-filters">
+        <div class="control-field"><span class="control-label" id="region-fuel-label">Вид топлива</span><div class="regional-fuel-controls"><div class="fuel-switch" role="group" aria-labelledby="region-fuel-label"><button type="button" data-region-fuel="ai_92" aria-pressed="true">АИ-92</button><button type="button" data-region-fuel="ai_95" aria-pressed="false">АИ-95</button><button type="button" data-region-fuel="diesel" aria-pressed="false">ДТ</button></div><label class="premium-switch"><input type="checkbox" role="switch" data-region-premium><span>Премиум</span></label></div></div>
+        <label class="control-field" for="region-filter"><span class="control-label">Найти регион</span><input class="region-filter" id="region-filter" type="search" placeholder="Например, Татарстан" autocomplete="off"></label>
+        <label class="control-field" for="region-sort"><span class="control-label">Порядок</span><span class="select-shell select-shell-sort"><select class="sort-select" id="region-sort" aria-label="Порядок регионов"><option value="major">По умолчанию</option><option value="name">По алфавиту</option><option value="desc">Сначала дороже</option><option value="asc">Сначала дешевле</option></select></span></label>
+      </div>
       <div class="master-detail" data-od-id="region-workspace">
-        <article class="panel master-panel region-master" data-od-id="regions-ranking"><div class="workspace-heading"><div><h2>Цены в регионах</h2><p id="region-list-caption" aria-live="polite">Загружаем список</p></div></div><div class="region-rank" id="region-ranking"></div></article>
+        <article class="panel master-panel region-master" data-od-id="regions-ranking"><div class="workspace-heading"><div><h2>Цены в регионах</h2><p id="region-list-caption" aria-live="polite">Загружаем список</p></div></div>
+          <div class="region-list-head" id="region-list-head" aria-hidden="true" hidden><span class="rank">№</span><span class="region-name">Регион</span><span class="money">Цена, ₽/л</span><span class="region-row-action">История</span></div>
+          <div class="region-rank" id="region-ranking"></div>
+        </article>
         <article class="detail-box detail-placeholder" id="region-detail" data-od-id="region-detail" aria-live="polite"><h2>Выберите регион</h2><p>Выберите регион, чтобы открыть историю цен.</p></article>
       </div>
     </section>
@@ -449,12 +508,12 @@
       <div class="section-intro"><div><div class="eyebrow" id="stations-date">Обновляем данные</div><h1 id="stations-title" data-od-id="stations-heading">Цены на АЗС</h1><p class="lede">Загружаем список АЗС.</p></div><div class="view-tools"><label class="control-field" for="station-filter"><span class="control-label">Сеть, город, адрес или номер АЗС</span><input class="station-filter" id="station-filter" data-od-id="station-filter" type="search" placeholder="Например, Москва или Роснефть" aria-label="Поиск по сети, городу, адресу или номеру АЗС"></label><label class="control-field" for="station-network-filter"><span class="control-label">Сеть</span><span class="select-shell select-shell-station"><select class="station-network-filter" id="station-network-filter" aria-label="Фильтр по сети"><option value="">Все сети</option></select></span></label></div></div>
       <details class="quality-note" id="station-availability-filter"><summary>Фильтр по наличию</summary><div class="view-tools">
         <label class="control-field" for="station-status-fuel"><span class="control-label">Топливо для фильтра наличия</span><span class="select-shell"><select id="station-status-fuel"><option value="ai_92">АИ-92</option><option value="ai_95">АИ-95</option><option value="diesel">ДТ</option></select></span></label>
-        <label class="control-field" for="station-status"><span class="control-label">Последний известный статус</span><span class="select-shell"><select id="station-status"><option value="">Все статусы</option><option value="available">Есть по данным источника</option><option value="maybe_available">Возможно есть</option><option value="not_available">Нет по данным источника</option><option value="unknown">Нет сведений</option></select></span></label>
+        <label class="control-field" for="station-status"><span class="control-label">Статус наличия</span><span class="select-shell"><select id="station-status"><option value="">Все статусы</option><option value="available">Есть по данным источника</option><option value="maybe_available">Возможно есть</option><option value="not_available">Нет по данным источника</option><option value="unknown">Нет сведений</option></select></span></label>
       </div></details>
       <div id="station-status-message" class="quality-note" aria-live="polite" hidden></div>
       <div class="station-result-tools"><span class="status neutral" id="station-count" data-od-id="station-count" aria-live="polite">Загружаем АЗС</span><button class="button-link" type="button" id="clear-station-filter" hidden>Сбросить фильтры</button><button class="availability-action" id="download-stations" type="button">Скачать цены CSV</button></div>
       <div class="detail-box" id="station-detail" aria-live="polite" hidden></div>
-      <div class="table-wrap station-desktop" data-od-id="stations-table-wrap"><table aria-label="Цены на АЗС"><thead><tr><th>Сеть и АЗС</th><th>Адрес</th><th>АИ-92</th><th>АИ-95</th><th>ДТ</th><th>Обновлено</th><th><span class="visually-hidden">Действие</span></th></tr></thead><tbody id="stations-table"></tbody></table></div>
+      <div class="table-wrap station-desktop" data-od-id="stations-table-wrap"><table aria-label="Цены на АЗС"><thead><tr><th>Сеть и АЗС</th><th>Адрес</th><th>АИ-92</th><th>АИ-95</th><th>ДТ</th><th>Дата цены</th><th><span class="visually-hidden">Действие</span></th></tr></thead><tbody id="stations-table"></tbody></table></div>
       <div class="station-mobile" id="stations-mobile" data-od-id="stations-mobile-cards"></div>
       <button class="load-more" id="load-more-stations" type="button" hidden>Показать ещё</button>
       <div class="empty-state" id="empty-result-state" data-od-id="empty-result-state" hidden><strong>По вашему запросу ничего не найдено.</strong><br>Попробуйте изменить фильтры.</div>
@@ -478,12 +537,12 @@
     </section>
     <footer data-od-id="app-footer"><span>FuelTrack · сравнение цен на топливо</span><span>* Фактическая цена на АЗС может отличаться.</span></footer>
   </main>
-  <script src="assets/fueltrack-data.2a22af057556.js" integrity="sha256-KiKvBXVWJk8GtEWWk8X5wh8bEaIBrTtRE/t4RITMtF4=" crossorigin="anonymous"></script>
+  <script src="assets/fueltrack-data.0174547d8ed4.js" integrity="sha256-AXRUfY7UwCCaPRxTpTHJn43wyHjMi6Iyx3f6VXLm5tU=" crossorigin="anonymous"></script>
   <script src="assets/fueltrack-price-history.5ff08fb716d8.js" integrity="sha256-X/CPtxbYvdpv6t2XXtAgftbHZUflCrfFvpCQiuAvwWI=" crossorigin="anonymous"></script>
   <script src="assets/fueltrack-availability.5aecaddc874d.js" integrity="sha256-Wuyt3IdNFkFiTeegiqKVXl5khi3jurBCueVyrjBsJ+Y=" crossorigin="anonymous"></script>
   <script src="assets/fueltrack-analytics.618c6d9f9f0b.js" integrity="sha256-YYxtn58LlUTPzaOSNyoUOTMOeHwdpftTBQp2wvz0V9c=" crossorigin="anonymous"></script>
   <script src="assets/fueltrack-regional-availability.318196ec770a.js" integrity="sha256-MYGW7HcKZjiXBXK/59gnpxNx9QItxhMB/T9G4uOO0GQ=" crossorigin="anonymous"></script>
-  <script src="assets/fueltrack-observations.24b8275e93cf.js" integrity="sha256-JLgnXpPPl9Z0JXVqUMaboKO2voY7XvyX51K1AcFSBd4=" crossorigin="anonymous"></script>
+  <script src="assets/fueltrack-observations.3162ff211dc1.js" integrity="sha256-MWL/IR3Bkfc0N05V0FXjjxny1DFtMYUQZpNwkx2SK04=" crossorigin="anonymous"></script>
   <script>
     const data = window.FUELTRACK_DATA;
     if (data.meta.previewNotice) {
@@ -494,6 +553,7 @@
     const latestData = structuredClone(data);
     const observationClient = window.FuelTrackObservations?.createClient(data.meta.siteGeneration);
     let observationDate = '', observationRequest = 0;
+    let observationController;
     let historyIndexPromise = null;
     const historicalDayCache = new Map();
     async function loadHistoricalDay(network,date) {
@@ -555,11 +615,11 @@
     let analyticsReturnNetwork = '';
     let analyticsReturnFuel = '';
     let restoringRoute = false;
-    let returnView = '';
+    let returnView = '', returnFuel = '', returnPremium = '';
     const listPositions = {};
 
     function routeSnapshot() {
-      return {view: activeView, detail: detailView, returnView, fuel: networkFuel, regionFuel, regionPremium:regionPremium?'yes':'', networkPremium:networkPremium?'yes':'',
+      return {view: activeView, detail: detailView, returnView, returnFuel, returnPremium, fuel: networkFuel, regionFuel, regionPremium:regionPremium?'yes':'', networkPremium:networkPremium?'yes':'',
         regionSort, regionQuery, networkSort, network: activeNetwork, q: stationQuery,
         limit: stationLimit, networkKey: selectedNetworkKey, regionId: selectedRegionId,
         stationKey: selectedStationKey, stationFuel, stationStatusFuel, status: stationStatus, period: historyPeriod,
@@ -601,21 +661,32 @@
       catch (_) { return {}; }
     }
 
-    async function setObservationDate(date, {render=true}={}) {
+    async function setObservationDate(date, {render=true, onRetry}={}) {
       const token=++observationRequest, select=document.getElementById('observation-date'), error=document.getElementById('observation-error');
-      const previous=structuredClone(data), previousDate=observationDate, previousAnalyticsDate=analyticsDate;
+      const errorText=document.getElementById('observation-error-text'), retry=document.getElementById('observation-retry');
+      observationController?.abort();
+      observationController=new AbortController();
+      const progress=document.getElementById('observation-progress');
+      const bar=document.getElementById('observation-bar'), latest=document.getElementById('observation-latest'), summary=document.getElementById('observation-summary');
+      const previous={...data}, previousDate=observationDate, previousAnalyticsDate=analyticsDate;
       const restoreFocus = document.activeElement === select;
-      select.disabled=true;error.hidden=true;
+      const fromRetry = document.activeElement === retry;
+      const target = date ? `наблюдения за ${formatDate(date)}` : 'последние сведения';
+      select.disabled=true;error.hidden=true;retry.onclick=null;
+      bar.parentElement.classList.add('observation-loading');
+      progress.textContent=`Загружаем ${target}…`;
       try {
-        const selected=date ? window.FuelTrackObservations.applySnapshot(latestData, await observationClient.loadDate(date)) : structuredClone(latestData);
+        const selected=date ? window.FuelTrackObservations.applySnapshot(latestData, await observationClient.loadDate(date,observationController.signal)) : structuredClone(latestData);
         if(token!==observationRequest)return false;
         observationDate=date;
         Object.assign(data,selected);
         analyticsDate=date;
         stationStatusState='idle';stationStatusList=null;
         stationAvailabilityController?.abort();stationAvailabilityToken++;
-        document.getElementById('observation-note').textContent=date ? 'Показаны наблюдения только за выбранный день, без переноса старых значений. Названия и состав каталога АЗС — из последнего сохранённого каталога.' : 'У цен и наличия — собственные даты наблюдений.';
-        document.getElementById('observation-summary').textContent=date ? `Дата наблюдений: ${formatDate(date)} · Изменить` : 'Последние сведения · Выбрать дату';
+        document.getElementById('observation-note').textContent=date ? 'Показаны данные из сводки за выбранную дату, без подстановки из других сводок. Названия и сети АЗС — из текущего каталога.' : 'У цен и наличия — собственные даты наблюдений.';
+        summary.textContent=date ? `Дата наблюдений: ${formatDate(date)} · Изменить` : 'Последние сведения · Выбрать дату';
+        if(!date && document.activeElement===latest)summary.focus({preventScroll:true});
+        latest.hidden=!date;
         select.value=date;
         document.getElementById('stations-date').textContent=date?`Цены за ${formatDate(date)} · состав текущего каталога`:`Данные обновлены по ${formatDate(data.meta.networkDate)}`;
         if(render){renderFreshnessCopy();renderDataCoverageCopy();renderNetworks();renderRegions();renderStations();if(detailView===activeView){if(activeView==='networks')renderNetworkDetail();else if(activeView==='regions')renderRegionDetail();else if(activeView==='stations')openStation(selectedStationKey,stationFuel);}writeRoute(true);}
@@ -623,11 +694,22 @@
       } catch(_) {
         if(token!==observationRequest)return false;
         Object.assign(data,previous);observationDate=previousDate;analyticsDate=previousAnalyticsDate;
-        error.textContent='Не удалось загрузить наблюдения за эту дату. Сохранена предыдущая выбранная дата; можно попробовать снова.';error.hidden=false;select.value=observationDate;return false;
+        error.hidden=false;
+        errorText.textContent=`Не удалось загрузить ${target}. ${observationDate ? `Показаны наблюдения за ${formatDate(observationDate)}.` : 'Показаны последние сведения.'}`;
+        retry.onclick=onRetry ?? (()=>setObservationDate(date,{render}));
+        select.value=observationDate;
+        if(!render)writeRoute(true);
+        return false;
       } finally {
         if(token===observationRequest){
+          observationController=null;
+          progress.textContent='';
+          bar.parentElement.classList.remove('observation-loading');
           select.disabled=false;
-          if(restoreFocus && document.activeElement===document.body)select.focus({preventScroll:true});
+          if(document.activeElement===document.body || document.activeElement===retry) {
+            if(fromRetry)(error.hidden?summary:retry).focus({preventScroll:true});
+            else if(restoreFocus && document.activeElement===document.body)select.focus({preventScroll:true});
+          }
         }
       }
     }
@@ -636,8 +718,10 @@
       if(!observationClient)return;
       try {
         const index=await observationClient.loadIndex();
-        document.getElementById('observation-date').insertAdjacentHTML('beforeend',[...index.dates].reverse().map(date=>`<option value="${date}">${formatDate(date)}</option>`).join(''));
-        document.getElementById('observation-tools').hidden=false;
+        const selector=document.getElementById('observation-date');
+        selector.insertAdjacentHTML('beforeend',[...index.dates].reverse().map(date=>`<option value="${date}">${formatDate(date)}</option>`).join(''));
+        selector.value=observationDate;
+        document.getElementById('observation-bar').hidden=false;
       } catch(_) { /* Legacy generation has no exact-day package. Current readers remain usable. */ }
     }
 
@@ -647,7 +731,8 @@
       const focus = el?.dataset?.stationKey ? `[data-station-key="${CSS.escape(el.dataset.stationKey)}"]`
         : el?.dataset?.networkKey ? `[data-network-key="${CSS.escape(el.dataset.networkKey)}"]`
         : el?.dataset?.regionId ? `[data-region-id="${CSS.escape(el.dataset.regionId)}"]`
-        : el?.dataset?.overviewRegion ? `[data-overview-region="${CSS.escape(el.dataset.overviewRegion)}"]` : '';
+        : el?.dataset?.overviewRegion ? `[data-overview-region="${CSS.escape(el.dataset.overviewRegion)}"]`
+        : el?.id === 'overview-availability' ? '#overview-availability' : '';
       if (!detailView) listPositions[activeView] = {y: window.scrollY, focus};
       window.history.replaceState({route: routeSnapshot(), y: window.scrollY, focus, listPositions: {...listPositions}}, '', window.location.href);
     }
@@ -675,6 +760,13 @@
       }
       const target = returnView || activeView;
       savePosition();
+      if (returnFuel && activeView === 'networks') {
+        networkFuel = returnFuel; networkPremium = returnPremium === 'yes';
+        renderNetworks();
+      } else if (returnFuel && activeView === 'regions') {
+        regionFuel = returnFuel; regionPremium = returnPremium === 'yes';
+        renderRegions();
+      }
       showView(target);
       const position = listPositions[target];
       requestAnimationFrame(() => {
@@ -684,8 +776,13 @@
       });
     }
 
+    function rememberListOrigin(view, fuel, premium) {
+      if (restoringRoute || detailView) return;
+      returnView = view; returnFuel = fuel; returnPremium = premium ? 'yes' : '';
+    }
+
     function detailHeaderMarkup() {
-      const label = activeView === 'stations' && analyticsReturnNetwork ? '← К региональному срезу' : '← К списку';
+      const label = analyticsReturnNetwork ? '← К региональному срезу' : returnView === 'overview' ? '← К обзору' : '← К списку';
       return `<button class="button-link detail-back" type="button" data-return-list>${label}</button>`;
     }
 
@@ -744,7 +841,8 @@
       const label = formatMoney(low)===formatMoney(high) ? n=>String(n).replace('.',',') : n=>formatMoney(n).replace(/\s*₽$/,'');
       return label(low)+' — '+label(high)+' ₽/л';
     }
-    const rangeText = info => info ? displayedRange(info.min,info.max) : 'Нет опубликованной цены';
+    const missingNetworkPriceText = () => observationDate ? 'Нет цены за эту дату' : 'Нет сведений о цене';
+    const rangeText = info => info ? displayedRange(info.min,info.max) : missingNetworkPriceText();
     function cohortText(info,network){
       if(!info || !Number.isInteger(info.stations))return 'Размер выборки неизвестен';
       const share=priceCoverage(info.stations,network.stationCount,Boolean(observationDate));
@@ -1069,14 +1167,17 @@
       if (announce) document.getElementById('network-order-status').textContent = `Сети: ${networkSort === 'name' ? 'по названию' : networkSort === 'asc' ? 'сначала дешевле' : 'сначала дороже'}. Сравниваются средние по АЗС с ценой выбранного топлива.`;
     }
     function renderNetworks() {
-      document.querySelectorAll('[data-fuel]').forEach(button => {
-        const host=button.closest('.fuel-switch');
+      document.querySelectorAll('#networks .section-intro .fuel-switch').forEach(host => {
         if(!host.parentElement.querySelector('[data-network-premium]')) {
-          const wrap=document.createElement('div');wrap.className='regional-fuel-controls';host.before(wrap);wrap.append(host);
-          wrap.insertAdjacentHTML('beforeend','<label class="premium-switch"><input type="checkbox" role="switch" data-network-premium><span>Премиум</span></label>');
+          const wrap=document.createElement('div'), fuelField=document.createElement('div'), pair=document.createElement('div');
+          wrap.className='regional-fuel-controls';fuelField.className='control-field';pair.className='regional-fuel-controls';
+          host.before(wrap);pair.append(host);
+          pair.insertAdjacentHTML('beforeend','<label class="premium-switch"><input type="checkbox" role="switch" data-network-premium><span>Премиум</span></label>');
+          fuelField.append(document.getElementById('network-fuel-label'),pair);
+          wrap.append(fuelField);
         }
       });
-      document.querySelectorAll('.regional-fuel-controls:has([data-fuel])').forEach(group => {
+      document.querySelectorAll('#overview .network-overview-head > .regional-fuel-controls, #networks .section-intro > .control-field > .regional-fuel-controls').forEach(group => {
         if (group.querySelector('[data-network-sort]')) return;
         const label = document.createElement('label');
         label.className = 'control-field network-sort-field';
@@ -1097,9 +1198,12 @@
           <span class="tile-action">Перейти к истории цен →</span>
         </button>`;
       }).join('');
-      document.getElementById('network-list').innerHTML = '<table class="comparison-table"><caption class="visually-hidden">Средние цены сетей за литр</caption><thead><tr><th scope="col">Сеть</th><th scope="col">Средняя, ₽/л</th><th scope="col">От — до, ₽/л</th><th scope="col" title="Доля АЗС нашего каталога с ценой выбранного топлива, не наличие топлива.">С ценой / в нашем списке</th><th scope="col">Дата сбора</th><th scope="col"><span class="visually-hidden">Действие</span></th></tr></thead><tbody>' + data.networks.map(network => {
+      const coverageLabel = observationDate ? 'АЗС с ценой' : 'С ценой / в нашем списке';
+      const archiveNote = observationDate ? '<p class="network-archive-note">Показано число АЗС с ценой выбранного топлива. Сколько АЗС было в списке на эту дату, неизвестно.</p>' : '';
+      document.getElementById('network-list').innerHTML = archiveNote + `<table class="comparison-table"><caption class="visually-hidden">Средние цены сетей за литр</caption><thead><tr><th scope="col">Сеть</th><th scope="col">Средняя, ₽/л</th><th scope="col">От — до, ₽/л</th><th scope="col"${observationDate ? '' : ' title="Доля АЗС нашего каталога с ценой выбранного топлива, не наличие топлива."'}>${coverageLabel}</th><th scope="col">Дата сбора</th><th scope="col"><span class="visually-hidden">Действие</span></th></tr></thead><tbody>` + data.networks.map(network => {
         const info = network.fuels[networkPriceKey()];
-        return `<tr><td data-label="Сеть"><strong>${escapeHtml(network.name)}</strong>${networkPremium && info ? `<div>${escapeHtml(info.rawFuel)}</div>` : ''}</td><td data-label="Средняя" class="money">${formatMoney(info?.avg)}</td><td data-label="От — до">${rangeText(info)}</td><td data-label="С ценой / в нашем списке">${cohortText(info,network)}</td><td data-label="Дата сбора">${formatDate(network.latestDate)}</td><td data-label=""><button class="button-link" type="button" data-network-key="${escapeHtml(network.key)}" aria-label="Перейти к истории цен: ${escapeHtml(network.name)}">История цен →</button></td></tr>`;
+        const coverage = observationDate ? (info?.stations == null ? '—' : formatCount(info.stations)) : cohortText(info,network);
+        return `<tr><td data-label="Сеть"><div class="network-table-identity"><strong>${escapeHtml(network.name)}</strong>${networkPremium && info?.rawFuel ? `<span class="network-table-grade">${escapeHtml(info.rawFuel)}</span>` : ''}</div></td><td data-label="Средняя" class="money">${formatMoney(info?.avg)}</td><td data-label="От — до">${rangeText(info)}</td><td data-label="${coverageLabel}">${coverage}</td><td data-label="Дата сбора">${formatDate(network.latestDate)}</td><td data-label=""><button class="button-link" type="button" data-network-key="${escapeHtml(network.key)}" aria-label="Перейти к истории цен: ${escapeHtml(network.name)}">История цен →</button></td></tr>`;
       }).join('') + '</tbody></table>';
       document.querySelectorAll('[data-fuel]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.fuel === networkFuel)));
       document.querySelectorAll('[data-network-key]').forEach(button => button.addEventListener('click', () => openNetworkHistory(button.dataset.networkKey)));
@@ -1125,7 +1229,7 @@
         : '<p>Недостаточно сопоставимых цен отдельных АЗС за дату сравнения. Медиана и распределение недоступны; средняя и история показаны отдельно.</p>';
       const modes = {history:'История цен', distribution:'Распределение цен', availability:'Наличие по регионам'};
       const sourceCopy = network.key === 'lukoil' && network.sourceName === 'Официальный Лукойл · пилот' ? '<p class="source-credit">Официальное приложение Лукойла · пилот. Цены известны на дату получения.</p>' : network.key === 'lukoil' && network.sourceName === 'Альфа' ? '<p class="source-credit">Источник текущих цен: Альфа · известны на дату получения. <button type="button" data-view="data" class="button-link">О смене источника</button></p>' : network.key === 'neftmagistral' && network.sourceName === 'Официальный сайт Нефтьмагистрали' ? '<p>Официальный сайт Нефтьмагистрали · цены известны на дату получения.</p>' : '';
-      detail.innerHTML = `${detailHeaderMarkup()}<div class="detail-head"><div><h2 tabindex="-1">${escapeHtml(network.name)} · ${escapeHtml(info?.rawFuel && networkPremium ? info.rawFuel : networkPriceLabel())}</h2><div class="detail-summary">${info ? `<strong class="detail-price">${perLitre(info.avg)}</strong>Средняя по АЗС с ценой · ${cohortText(info,network)} · ${formatDate(network.latestDate)}` : 'В последнем обновлении сети цена не опубликована'}</div></div>${fuelSwitchMarkup('network', networkFuel)}</div>${sourceCopy}<div class="detail-modes" role="group" aria-label="Сведения о сети">${Object.entries(modes).map(([key,label])=>`<button type="button" data-network-mode="${key}" aria-pressed="${networkMode===key}">${label}</button>`).join('')}</div><section data-network-panel="history" ${networkMode!=='history'?'hidden':''}>${historyMarkup(points, {heading:false, flagIndex:null, countIndex:2, segmentIndex:3, breakIndex:4, productIndex:networkPremium?5:null, fuelLabel:networkPriceLabel()})}</section><section data-network-panel="distribution" ${networkMode!=='distribution'?'hidden':''}><div class="analytics-section" data-network-statistics><div data-current-statistics>${statistics}</div><div data-network-analytics></div></div></section><section data-network-panel="availability" ${networkMode!=='availability'?'hidden':''}><div data-regional-host></div><div data-member-host></div></section><button class="availability-action" type="button" data-open-network-stations="${escapeHtml(selectedNetworkKey)}">${networkPremium ? 'Все АЗС сети — обычные цены →' : 'АЗС этой сети →'}</button>`;
+      detail.innerHTML = `${detailHeaderMarkup()}<div class="detail-head"><div><h2 tabindex="-1">${escapeHtml(network.name)} · ${escapeHtml(info?.rawFuel && networkPremium ? info.rawFuel : networkPriceLabel())}</h2><div class="detail-summary">${info ? `<strong class="detail-price">${perLitre(info.avg)}</strong>Средняя по АЗС с ценой · ${cohortText(info,network)} · ${formatDate(network.latestDate)}` : missingNetworkPriceText()}</div></div>${fuelSwitchMarkup('network', networkFuel)}</div>${sourceCopy}<div class="detail-modes" role="group" aria-label="Сведения о сети">${Object.entries(modes).map(([key,label])=>`<button type="button" data-network-mode="${key}" aria-pressed="${networkMode===key}">${label}</button>`).join('')}</div><section data-network-panel="history" ${networkMode!=='history'?'hidden':''}>${historyMarkup(points, {heading:false, flagIndex:null, countIndex:2, segmentIndex:3, breakIndex:4, productIndex:networkPremium?5:null, fuelLabel:networkPriceLabel()})}</section><section data-network-panel="distribution" ${networkMode!=='distribution'?'hidden':''}><div class="analytics-section" data-network-statistics><div data-current-statistics>${statistics}</div><div data-network-analytics></div></div></section><section data-network-panel="availability" ${networkMode!=='availability'?'hidden':''}><div data-regional-host></div><div data-member-host></div></section><button class="availability-action" type="button" data-open-network-stations="${escapeHtml(selectedNetworkKey)}">${networkPremium ? 'Все АЗС сети — обычные цены →' : 'АЗС этой сети →'}</button>`;
       const availabilityButton=detail.querySelector('[data-network-mode="availability"]');
       if(!networkPremium && window.FuelTrackRegionalAvailability?.coverage) {
         window.FuelTrackRegionalAvailability.coverage(data.meta.siteGeneration,network.key).then(evidence=>{
@@ -1187,10 +1291,12 @@
       wireChartTooltips(detail);
     }
 
-    function openNetworkHistory(key) {
+    function openNetworkHistory(key, mode = 'history') {
       savePosition();
-      if (!restoringRoute && !detailView) returnView = activeView;
-      if(key!==selectedNetworkKey){analyticsRegion='';analyticsRegions=[];analyticsStatus='available';analyticsRegionStations=false;analyticsDate=observationDate;networkMode='history';}
+      rememberListOrigin(activeView, networkFuel, networkPremium);
+      if(key!==selectedNetworkKey || !detailView){analyticsRegion='';analyticsRegions=[];analyticsStatus='available';analyticsRegionStations=false;analyticsDate=observationDate;}
+      networkMode = mode;
+      if(mode==='availability')networkPremium=false;
       analyticsReturnNetwork='';analyticsReturnFuel='';
       selectedNetworkKey = key;
       renderNetworks();
@@ -1221,10 +1327,15 @@
       document.getElementById('region-list-caption').textContent = search
         ? `Найдено ${formatCount(visibleRegions.length)} из ${formatCount(fullRegions.length)} · ${regionalLabel()}`
         : `${formatCount(fullRegions.length)} ${pluralForm(fullRegions.length, 'регион', 'региона', 'регионов')} · ${regionalLabel()}`;
+      const ranked = ['asc','desc'].includes(regionSort);
+      const listHead = document.getElementById('region-list-head');
+      listHead.hidden = !visibleRegions.length;
+      listHead.toggleAttribute('data-ranked',ranked);
       document.getElementById('region-ranking').innerHTML = visibleRegions.length
         ? visibleRegions.map(region => {
-            const rankingPosition = ranking.indexOf(region) + 1;
-            return `<button class="region-row" type="button" data-region-id="${region.id}" aria-label="Перейти к истории цен: ${escapeHtml(region.name)}" ${region.id === selectedRegionId ? 'aria-current="true"' : ''}><span class="rank">${['asc','desc'].includes(regionSort)?String(rankingPosition).padStart(2,'0'):''}</span><span class="region-name">${escapeHtml(region.name)}</span><span class="money">${formatMoney(region.price)}</span><div class="track"><div class="bar" style="width:${regionWidth(region, fullRegions)}%"></div></div></button>`;
+            const rank = ranked ? `<span class="rank">${String(ranking.indexOf(region) + 1).padStart(2,'0')}</span>` : '';
+            const name = escapeHtml(region.name), price = formatMoney(region.price);
+            return `<button class="region-row" type="button" data-region-id="${region.id}" ${ranked ? 'data-ranked' : ''} aria-label="История цен: ${name}, ${price}" ${region.id === selectedRegionId ? 'aria-current="true"' : ''}>${rank}<span class="region-name">${name}</span><span class="money">${price}</span><span class="region-row-action">История цен →</span></button>`;
           }).join('')
         : '<div class="ranking-empty">Для выбранного топлива и поиска нет текущих сопоставимых цен.</div>';
       document.querySelectorAll('[data-region-fuel]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.regionFuel === regionFuel)));
@@ -1272,7 +1383,7 @@
 
     function openRegion(id, fuelId = regionFuel) {
       savePosition();
-      if (!restoringRoute && !detailView) returnView = activeView;
+      rememberListOrigin(activeView, regionFuel, regionPremium);
       selectedRegionId = id;
       regionFuel = fuelId;
       renderRegions();
@@ -1314,7 +1425,8 @@
     }
 
     function stationPriceDate(station) {
-      return station.observedAt ? `Данные о ценах получены: ${formatObserved(station.observedAt)}` : 'Текущие цены не опубликованы';
+      if (station.observedAt) return `Данные о ценах получены: ${formatObserved(station.observedAt)}`;
+      return observationDate ? 'За выбранный день нет цен' : 'Текущие цены не опубликованы';
     }
 
     const availabilityLabels = {
@@ -1349,15 +1461,15 @@
       return Number.isFinite(staleAt) && staleAt < Date.now();
     }
 
-    function availabilityRecordMarkup(record, source) {
+    function availabilityRecordMarkup(record, source, {historical=false}={}) {
       const status = availabilityLabels[record.status] || availabilityLabels.unknown;
-      const isStale = availabilityIsStale(record, source);
+      const isStale = !historical && availabilityIsStale(record, source);
       const publicStatus = isStale
         ? `Последний статус — ${status.toLocaleLowerCase('ru')}`
         : status;
       const observedText = record.observedAt
-        ? `${isStale ? 'Последние сведения получены' : 'Обновлено'} ${formatAvailabilityObserved(record.observedAt)}`
-        : 'Дата обновления не указана';
+        ? `${historical ? 'Дата наблюдения:' : isStale ? 'Последние сведения получены' : 'Обновлено'} ${formatAvailabilityObserved(record.observedAt)}`
+        : 'Дата наблюдения не указана';
       return `<div class="availability-item ${isStale ? 'is-stale' : ''}"><strong>${escapeHtml(availabilityFuelName(record))}</strong><span class="availability-state ${escapeHtml(record.status)}">${escapeHtml(publicStatus)}</span><time datetime="${escapeHtml(record.observedAt || '')}">${escapeHtml(observedText)}</time></div>`;
     }
 
@@ -1455,7 +1567,8 @@
           if(token!==stationAvailabilityToken)return;
           const record=point?.stations.find(row=>row.stationKey===station.key);
           container.setAttribute('aria-busy','false');
-          container.innerHTML=record ? `<p>Наблюдения за ${escapeHtml(observationDate)}; даты наличия не являются датами цен.</p>${Object.entries(record.fuels).map(([fuel,row])=>availabilityRecordMarkup({fuelId:fuel,status:row.status,observedAt:row.observedAt},null)).join('')}${availabilityHistoryControlMarkup()}` : `<p>За ${escapeHtml(observationDate)} наблюдений о наличии на этой АЗС нет. Последние статусы не подставляются.</p>${availabilityHistoryControlMarkup()}`;
+          const day=formatDate(observationDate);
+          container.innerHTML=record ? `<p>Наличие по сводке за ${day}. Даты цен указаны отдельно.</p>${Object.entries(record.fuels).map(([fuel,row])=>availabilityRecordMarkup({fuelId:fuel,status:row.status,observedAt:row.observedAt},null,{historical:true})).join('')}${availabilityHistoryControlMarkup()}` : `<p>В сводке за ${day} нет сведений о наличии на этой АЗС. Статусы из других сводок не подставлены.</p>${availabilityHistoryControlMarkup()}`;
           wireAvailabilityHistory(container,station,token,signal);
         } catch(_) {if(token===stationAvailabilityToken){container.setAttribute('aria-busy','false');container.innerHTML='<p>Не удалось прочитать наличие за выбранный день. Цены доступны отдельно.</p>';}}
         return;
@@ -1546,7 +1659,7 @@
     function stationListStatusMarkup(station) {
       if (!stationStatus || stationStatusState !== 'ready') return '';
       const record = stationListStatus(station);
-      const date = record.observedAt ? `${formatAvailabilityObserved(record.observedAt)} мск${availabilityIsStale(record, null) ? ' · Сведения старше 36 ч' : ''}` : 'Дата статуса не опубликована';
+      const date = record.observedAt ? `${formatAvailabilityObserved(record.observedAt)}${!observationDate && availabilityIsStale(record, null) ? ' · Сведения старше 36 ч' : ''}` : 'Дата статуса не опубликована';
       return `<span class="muted">Наличие ${labels[stationStatusFuel]}: ${escapeHtml(availabilityLabels[record.status])}<br><time datetime="${escapeHtml(record.observedAt)}">${escapeHtml(date)}</time></span>`;
     }
 
@@ -1584,7 +1697,7 @@
       statusMessage.hidden = !stationStatus;
       statusMessage.setAttribute('aria-busy', stationStatusState === 'loading' ? 'true' : 'false');
       statusMessage.innerHTML = !stationStatus ? '' : stationStatusState === 'ready'
-        ? `<p>Наличие ${labels[stationStatusFuel]}: ${escapeHtml(availabilityLabels[stationStatus])}. Фильтр использует последние известные статусы, в том числе старые. Дата каждого статуса указана в списке. «Нет сведений» не означает отсутствие топлива.</p>`
+        ? `<p>Наличие ${labels[stationStatusFuel]}: ${escapeHtml(availabilityLabels[stationStatus])}. ${observationDate ? `В фильтре — статусы из сводки за ${formatDate(observationDate)}. В списке указано, когда получен каждый статус.` : 'Фильтр учитывает последние известные статусы. Проверьте дату в списке: сведения могли устареть.'} «Нет сведений» не означает, что топлива нет.</p>`
         : stationStatusState === 'error'
           ? '<p>Не удалось загрузить фильтр наличия. Ниже показаны АЗС и цены без этого фильтра; выбор статуса пока не применён.</p><button class="availability-action" type="button" id="station-status-retry">Попробовать снова</button><button class="availability-action" type="button" id="station-status-clear">Показать АЗС без фильтра наличия</button>'
           : '<p>Загружаем фильтр наличия… Ниже показаны АЗС и цены без этого фильтра; CSV будет доступен после загрузки.</p>';
@@ -1711,7 +1824,7 @@
     }
 
     function showView(id, detail = false, keepPosition = false) {
-      if (!detail) returnView = '';
+      if (!detail) returnView = returnFuel = returnPremium = '';
       if(!detail || id!=='stations') { analyticsReturnNetwork=''; analyticsReturnFuel=''; }
       activeView = id;
       detailView = detail ? id : '';
@@ -1746,12 +1859,14 @@
         : 'Сведения о наличии топлива пока не опубликованы. Их отсутствие не означает, что топлива нет на АЗС.';
     }
 
-    async function restoreRoute(route, position = {}) {
+    async function restoreRoute(route, position = {}, {replace=false} = {}) {
       // Valid JSON is not necessarily a route: null, arrays and scalars fail closed.
       if (!route || typeof route !== 'object' || Array.isArray(route)) route = {};
       route = Object.fromEntries(Object.entries(route).filter(([key, value]) => typeof value === 'string' || (typeof value === 'number' && Number.isFinite(value)) || (key==='analyticsRegions' && Array.isArray(value))));
       const date = /^\d{4}-\d{2}-\d{2}$/.test(route.observationDate || '') ? route.observationDate : '';
-      if ((date!==observationDate || document.getElementById('observation-date').disabled) && !await setObservationDate(date,{render:false})) return;
+      if ((date!==observationDate || document.getElementById('observation-date').disabled) && !await setObservationDate(date,{
+        render:false, onRetry:()=>restoreRoute(route,position,{replace:true})
+      })) return;
       restoringRoute = true;
       Object.assign(listPositions, position.listPositions || {});
       networkFuel = Object.hasOwn(labels, route.fuel) ? route.fuel : 'ai_92';
@@ -1789,21 +1904,25 @@
       document.getElementById('station-availability-filter').open = Boolean(stationStatus);
       document.getElementById('region-filter').value = regionQuery;
       document.getElementById('region-sort').value = regionSort;
-      renderNetworks(); renderRegions(); renderStations();
       const view = ['overview','networks','regions','stations','data'].includes(route.view) ? route.view : 'overview';
       const targetExists = view === 'networks' ? Boolean(selectedNetworkKey)
         : view === 'regions' ? selectedRegionId !== null
         : view === 'stations' && data.stations.some(s => s.key === route.stationKey);
       const openDetail = route.detail === view && targetExists;
       returnView = openDetail && ['networks','regions'].includes(view) && ['overview',view].includes(route.returnView) ? route.returnView : '';
+      returnFuel = returnView && Object.hasOwn(labels, route.returnFuel) ? route.returnFuel : '';
+      returnPremium = returnFuel && route.returnPremium === 'yes' ? 'yes' : '';
+      renderNetworks(); renderRegions(); renderStations();
       // A removed/invalid entity returns to its usable list, never an empty card.
       showView(view, openDetail);
       if (openDetail && view === 'stations') openStation(route.stationKey, stationFuel);
       restoringRoute = false;
+      if (replace) writeRoute(true);
       requestAnimationFrame(() => {
         if (position.focus) visibleControl(`#${view} ${position.focus}`)?.focus({preventScroll:true});
         window.scrollTo(0, position.y || 0);
       });
+      return true;
     }
 
     window.addEventListener('popstate', event => {
@@ -1820,10 +1939,11 @@
       if (event.target.matches('#station-network-filter, #region-sort')) writeRoute(true);
     });
     document.getElementById('observation-date').addEventListener('change',event=>setObservationDate(event.target.value));
+    document.getElementById('observation-latest').addEventListener('click',()=>setObservationDate(''));
 
     document.querySelectorAll('.nav > button[data-view]').forEach(button => button.addEventListener('click', () => { savePosition(); showView(button.dataset.view); }));
     document.querySelectorAll('[data-go]').forEach(button => button.addEventListener('click', () => showView(button.dataset.go)));
-    document.getElementById('overview-availability').addEventListener('click',()=>{selectedNetworkKey='gazprom';networkMode='availability';networkPremium=false;detailView='networks';renderNetworkDetail();showView('networks',true);});
+    document.getElementById('overview-availability').addEventListener('click',()=>openNetworkHistory('gazprom','availability'));
     document.getElementById('open-region-ranking').addEventListener('click', () => { regionQuery = ''; document.getElementById('region-filter').value = ''; renderRegions(); showView('regions'); });
     document.querySelectorAll('[data-fuel]').forEach(button => button.addEventListener('click', () => { networkFuel = button.dataset.fuel; stationFuel = networkFuel; if (activeView === 'overview') regionFuel = networkFuel; renderNetworks(); renderRegions(); writeRoute(true); }));
     document.querySelectorAll('[data-region-fuel]').forEach(button => button.addEventListener('click', () => { regionFuel = button.dataset.regionFuel; if (activeView === 'overview') { networkFuel = regionFuel; stationFuel = networkFuel; renderNetworks(); } renderRegions(); writeRoute(true); }));
@@ -1856,7 +1976,8 @@
     renderRegions();
     renderStations();
     const initialRoute = readRoute(window.location.href);
-    initObservationDates().then(()=>restoreRoute(initialRoute,window.history.state || {})).then(()=>writeRoute(true));
+    restoreRoute(initialRoute,window.history.state || {}).then(restored=>{if(restored)writeRoute(true);});
+    initObservationDates();
   </script>
 <script src="assets/fueltrack-web-analytics.aab3ddc64a7c.js" integrity="sha256-qrPdxkp8zd9qbRbxkU5NkwgxR/9xYF3vNBx30oM1zzM=" crossorigin="anonymous"></script>
 </body>
