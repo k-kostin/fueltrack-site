@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/8NjYwqbulW7sbjSPHiyFJu5Gsy1PptAppknJ1TQQ1U=' 'sha256-6AqQ7vXLlM40s2+2BkPTS1CwWYgv8W+k0mHnENZ9Nfo=' 'sha256-H42Cd4A46t5VcRcbyj8q7hss/XX9Yabgvc0jRtLmy/g=' 'sha256-MWL/IR3Bkfc0N05V0FXjjxny1DFtMYUQZpNwkx2SK04=' 'sha256-Wuyt3IdNFkFiTeegiqKVXl5khi3jurBCueVyrjBsJ+Y=' 'sha256-X/CPtxbYvdpv6t2XXtAgftbHZUflCrfFvpCQiuAvwWI=' 'sha256-nknq/W/abc+iEx6t414RzsNqUjbaCTlvPWuSMEMQHK4=' 'sha256-qnMVxaw2J1vnrEljJQlYz57DR02D3sgEDwkg6ZCfF3Y=' 'sha256-qrPdxkp8zd9qbRbxkU5NkwgxR/9xYF3vNBx30oM1zzM=' 'strict-dynamic' 'report-sample'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-src https://fueltrack-counter.pages.dev/web-analytics.html; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BXEd7bD7Y8rdOszJFLIPolF/6psU8ZmornYo29Y906c=' 'sha256-HyTDeFacpq237zQ0StnXLm6opJfS9uSuFGXWd2FMe2A=' 'sha256-MPX0IJjKA3aiN7OLsA2XLwd6rMt4dAhRL6LrP6Vrw80=' 'sha256-MWL/IR3Bkfc0N05V0FXjjxny1DFtMYUQZpNwkx2SK04=' 'sha256-QNKT4p7u0k3S64tGmC2iOP8/OliJpx1+BVxVjX1WL/0=' 'sha256-Wuyt3IdNFkFiTeegiqKVXl5khi3jurBCueVyrjBsJ+Y=' 'sha256-X/CPtxbYvdpv6t2XXtAgftbHZUflCrfFvpCQiuAvwWI=' 'sha256-gCBWQzWBqtRrOw0WXAgbpu+BHHg+Jof6Wc+yyScBvTg=' 'sha256-qnMVxaw2J1vnrEljJQlYz57DR02D3sgEDwkg6ZCfF3Y=' 'sha256-qrPdxkp8zd9qbRbxkU5NkwgxR/9xYF3vNBx30oM1zzM=' 'strict-dynamic' 'report-sample'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-src https://fueltrack-counter.pages.dev/web-analytics.html; form-action 'none'">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="data:,">
   <title>FuelTrack — цены на топливо</title>
-  <link rel="stylesheet" href="assets/fueltrack-reader.8315ce508c84.css" integrity="sha256-gxXOUIyEzyzUVBCVbaJQIvBMQGAb3Hp60hF/DvdBqsk=" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="assets/fueltrack-reader.57c98669b3be.css" integrity="sha256-V8mGabO+iB/Kb/GVgjK/CXOp0Ma1+hGk534gmnVKlbc=" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
 <body>
   <main class="app" data-od-id="fueltrack-app">
@@ -101,6 +101,10 @@
 
     <section class="view" id="regions" data-od-id="regions-view" aria-labelledby="regions-title">
       <div class="section-intro"><div><div class="eyebrow" id="regional-date">Обновляем данные</div><h1 id="regions-title" data-od-id="regions-heading">Цены по регионам</h1><div class="lede" id="regions-lede">Загружаем региональные цены.</div></div></div>
+      <div class="region-modes" role="group" aria-label="Срез цен по регионам" hidden>
+        <button type="button" data-region-mode="summary" aria-pressed="true">Региональные сводки</button>
+        <button type="button" data-region-mode="compare" aria-pressed="false">Регионы × сети</button>
+      </div>
       <div class="view-tools" id="region-filters">
         <div class="control-field"><span class="control-label" id="region-fuel-label">Вид топлива</span><div class="regional-fuel-controls"><div class="fuel-switch" role="group" aria-labelledby="region-fuel-label"><button type="button" data-region-fuel="ai_92" aria-pressed="true">АИ-92</button><button type="button" data-region-fuel="ai_95" aria-pressed="false">АИ-95</button><button type="button" data-region-fuel="diesel" aria-pressed="false">ДТ</button></div><label class="premium-switch"><input type="checkbox" role="switch" data-region-premium><span>Премиум</span></label></div></div>
         <label class="control-field" for="region-filter"><span class="control-label">Найти регион</span><input class="region-filter" id="region-filter" type="search" placeholder="Например, Москва" autocomplete="off"></label>
@@ -113,6 +117,7 @@
         </article>
         <article class="detail-box detail-placeholder" id="region-detail" data-od-id="region-detail" aria-live="polite"><h2>Выберите регион</h2><p>Выберите регион, чтобы открыть историю цен.</p></article>
       </div>
+      <article class="panel" id="region-network-prices" aria-label="Цены по регионам и сетям" hidden></article>
     </section>
 
     <section class="view" id="stations" data-od-id="stations-view" aria-labelledby="stations-title">
@@ -148,14 +153,15 @@
     </section>
     <footer data-od-id="app-footer"><span>FuelTrack · сравнение цен на топливо</span><span>* Фактическая цена на АЗС может отличаться.</span></footer>
   </main>
-  <script src="assets/fueltrack-data.e80a90eef5cb.js" integrity="sha256-6AqQ7vXLlM40s2+2BkPTS1CwWYgv8W+k0mHnENZ9Nfo=" crossorigin="anonymous"></script>
+  <script src="assets/fueltrack-data.802056433581.js" integrity="sha256-gCBWQzWBqtRrOw0WXAgbpu+BHHg+Jof6Wc+yyScBvTg=" crossorigin="anonymous"></script>
   <script src="assets/fueltrack-price-history.5ff08fb716d8.js" integrity="sha256-X/CPtxbYvdpv6t2XXtAgftbHZUflCrfFvpCQiuAvwWI=" crossorigin="anonymous"></script>
   <script src="assets/fueltrack-availability.5aecaddc874d.js" integrity="sha256-Wuyt3IdNFkFiTeegiqKVXl5khi3jurBCueVyrjBsJ+Y=" crossorigin="anonymous"></script>
   <script src="assets/fueltrack-csv.aa7315c5ac36.js" integrity="sha256-qnMVxaw2J1vnrEljJQlYz57DR02D3sgEDwkg6ZCfF3Y=" crossorigin="anonymous"></script>
-  <script src="assets/fueltrack-analytics.ffc363630a9b.js" integrity="sha256-/8NjYwqbulW7sbjSPHiyFJu5Gsy1PptAppknJ1TQQ1U=" crossorigin="anonymous"></script>
-  <script src="assets/fueltrack-regional-availability.9e49eafd6fda.js" integrity="sha256-nknq/W/abc+iEx6t414RzsNqUjbaCTlvPWuSMEMQHK4=" crossorigin="anonymous"></script>
+  <script src="assets/fueltrack-analytics.1f24c378569c.js" integrity="sha256-HyTDeFacpq237zQ0StnXLm6opJfS9uSuFGXWd2FMe2A=" crossorigin="anonymous"></script>
+  <script src="assets/fueltrack-regional-availability.40d293e29eee.js" integrity="sha256-QNKT4p7u0k3S64tGmC2iOP8/OliJpx1+BVxVjX1WL/0=" crossorigin="anonymous"></script>
   <script src="assets/fueltrack-observations.3162ff211dc1.js" integrity="sha256-MWL/IR3Bkfc0N05V0FXjjxny1DFtMYUQZpNwkx2SK04=" crossorigin="anonymous"></script>
-  <script src="assets/fueltrack-reader.1f8d82778038.js" integrity="sha256-H42Cd4A46t5VcRcbyj8q7hss/XX9Yabgvc0jRtLmy/g=" crossorigin="anonymous"></script>
+  <script src="assets/fueltrack-region-network.05711dedb0fb.js" integrity="sha256-BXEd7bD7Y8rdOszJFLIPolF/6psU8ZmornYo29Y906c=" crossorigin="anonymous"></script>
+<script src="assets/fueltrack-reader.30f5f42098ca.js" integrity="sha256-MPX0IJjKA3aiN7OLsA2XLwd6rMt4dAhRL6LrP6Vrw80=" crossorigin="anonymous"></script>
 <script src="assets/fueltrack-web-analytics.aab3ddc64a7c.js" integrity="sha256-qrPdxkp8zd9qbRbxkU5NkwgxR/9xYF3vNBx30oM1zzM=" crossorigin="anonymous"></script>
 </body>
 </html>
